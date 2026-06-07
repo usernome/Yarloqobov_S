@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>mHealth — Jismoniy mashqlar kuzatuvchisi</title>
+<style>
+  :root{
+    --bg:#eaf4fb; --bg2:#f4faff; --card:#ffffff; --line:#cfe5f5;
+    --accent:#2b9ddf; --accent2:#5bc0f8; --accent-deep:#1577b8;
+    --accent-soft:#dcefff; --text:#143b54; --muted:#6d93ab;
+    --danger:#ef6b6b; --shadow:0 8px 24px rgba(43,157,223,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;}
+  body{
+    background:
+      radial-gradient(600px 360px at 100% -8%, rgba(91,192,248,.30), transparent 60%),
+      radial-gradient(500px 360px at -10% 108%, rgba(43,157,223,.18), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 14px 90px;}
+
+  header{padding:20px 0 10px;text-align:center;}
+  .logo{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:800;font-size:12px;letter-spacing:2px;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    padding:7px 16px;border-radius:30px;text-transform:uppercase;
+    box-shadow:0 4px 14px rgba(43,157,223,.35);
+  }
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+  header h1{font-size:20px;margin-top:11px;font-weight:800;letter-spacing:-.4px;color:var(--accent-deep);}
+
+  .hero{
+    margin-bottom:16px;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    aspect-ratio:16/7;background:linear-gradient(135deg,var(--accent-soft),#fff);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero img{width:100%;height:100%;object-fit:cover;display:block;}
+  .img-ph{color:var(--muted);font-size:12px;text-align:center;padding:14px;line-height:1.5;}
+  .img-ph b{display:block;color:var(--accent);font-size:13px;margin-bottom:4px;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent-deep);margin-bottom:13px;display:flex;align-items:center;gap:8px;}
+  .card h2 .ic{
+    width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent-soft);font-size:16px;overflow:hidden;
+  }
+  .card h2 .ic img{width:20px;height:20px;object-fit:contain;}
+
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px 2px;font-weight:600;}
+  input,select{
+    width:100%;background:var(--bg2);border:1.5px solid var(--line);
+    color:var(--text);padding:13px 14px;border-radius:12px;font-size:15px;
+    outline:none;transition:border .2s,box-shadow .2s;
+  }
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,157,223,.16);}
+  select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%236d93ab' viewBox='0 0 16 16'><path d='M4 6l4 4 4-4'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .field{margin-bottom:11px;}
+  .field:last-child{margin-bottom:0;}
+
+  .btn{
+    width:100%;border:none;cursor:pointer;font-size:16px;font-weight:700;
+    padding:15px;border-radius:14px;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    transition:transform .1s,filter .2s;letter-spacing:.3px;margin-top:4px;
+    box-shadow:0 4px 14px rgba(43,157,223,.30);
+  }
+  .btn:active{transform:scale(.98);filter:brightness(1.04);}
+  .btn-danger{background:linear-gradient(135deg,#ef6b6b,#ff9a76);box-shadow:0 4px 14px rgba(239,107,107,.3);}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .stat{
+    background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+    padding:13px;text-align:center;position:relative;overflow:hidden;
+  }
+  .stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--accent2),var(--accent));}
+  .stat .val{font-size:23px;font-weight:800;color:var(--accent-deep);}
+  .stat .lbl{font-size:10.5px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.4px;}
+  .stat.top{grid-column:span 2;}
+  .stat.top .val{font-size:17px;}
+
+  .tbl-wrap{overflow-x:auto;margin:0 -4px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:10px 7px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;}
+  th{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;}
+  td .type-badge{display:inline-block;background:var(--accent-soft);color:var(--accent-deep);padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+  .del-btn{background:rgba(239,107,107,.13);border:none;color:var(--danger);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;}
+  .empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:13px;}
+
+  .chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding:18px 4px 0;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;}
+  .bar{width:100%;max-width:42px;border-radius:8px 8px 0 0;background:linear-gradient(var(--accent2),var(--accent));transition:height .6s cubic-bezier(.2,.8,.2,1);position:relative;}
+  .bar .num{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--accent-deep);}
+  .bar-lbl{font-size:10px;color:var(--muted);text-align:center;line-height:1.2;word-break:break-word;}
+
+  /* Bo'limlar (tab) */
+  .tab-page{display:none;animation:fade .25s ease;}
+  .tab-page.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .navbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    display:flex;max-width:480px;margin:0 auto;
+    box-shadow:0 -4px 20px rgba(43,157,223,.10);
+  }
+  .nav-btn{
+    flex:1;border:none;background:none;cursor:pointer;
+    padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--muted);font-size:10px;font-weight:600;transition:color .2s;
+  }
+  .nav-btn .ni{font-size:21px;line-height:1;transition:transform .2s;}
+  .nav-btn.active{color:var(--accent-deep);}
+  .nav-btn.active .ni{transform:translateY(-2px) scale(1.08);}
+
+  .toast{
+    position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);
+    background:var(--danger);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:var(--shadow);max-width:88%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast.ok{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo"><span class="dot"></span>mHealth</span>
+    <h1 id="pageTitle">Mashq qo'shish</h1>
+  </header>
+
+  <!-- ===== BO'LIM 1: MASHQ QO'SHISH ===== -->
+  <section class="tab-page active" id="page-add">
+    <div class="hero">
+      <img src="hero.jpg" alt="mHealth" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="img-ph" style="display:none"><b>hero.jpg</b>Bosh rasm (sport / sog'lom turmush)</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic"><img src="ic_user.png" onerror="this.replaceWith(document.createTextNode('⚖️'))"></span>Foydalanuvchi ma'lumoti</h2>
+      <div class="field">
+        <label>Tana vazni (kg)</label>
+        <input type="number" id="weight" placeholder="Masalan: 70" min="1" max="300">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="ic"><img src="ic_add.png" onerror="this.replaceWith(document.createTextNode('➕'))"></span>Yangi mashq</h2>
+      <div class="field">
+        <label>Mashq turi</label>
+        <select id="type">
+          <option value="">— tanlang —</option>
+          <option value="Yurish">Yurish</option>
+          <option value="Yugurish">Yugurish</option>
+          <option value="Velosiped">Velosiped haydash</option>
+          <option value="Badantarbiya">Badantarbiya</option>
+          <option value="Kuch">Kuch mashqlari</option>
+          <option value="Cho'zilish">Cho'zilish mashqlari</option>
+          <option value="Boshqa">Boshqa</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Davomiylik (daqiqa)</label><input type="number" id="duration" placeholder="0" min="0"></div>
+        <div class="field"><label>Masofa (km)</label><input type="number" id="distance" placeholder="0" min="0" step="0.1"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Takrorlar soni</label><input type="number" id="reps" placeholder="0" min="0"></div>
+        <div class="field"><label>Sana</label><input type="date" id="date"></div>
+      </div>
+      <button class="btn" onclick="addExercise()">Mashqni qo'shish</button>
+    </div>
+  </section>
+
+  <!-- ===== BO'LIM 2: STATISTIKA ===== -->
+  <section class="tab-page" id="page-stat">
+    <div class="card">
+      <h2><span class="ic"><img src="ic_stat.png" onerror="this.replaceWith(document.createTextNode('📊'))"></span>Umumiy statistika</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="val" id="s-count">0</div><div class="lbl">Mashqlar soni</div></div>
+        <div class="stat"><div class="val" id="s-time">0</div><div class="lbl">Umumiy vaqt (daq)</div></div>
+        <div class="stat"><div class="val" id="s-dist">0</div><div class="lbl">Umumiy masofa (km)</div></div>
+        <div class="stat"><div class="val" id="s-cal">0</div><div class="lbl">Kaloriya (kcal)</div></div>
+        <div class="stat top"><div class="val" id="s-top">—</div><div class="lbl">Eng ko'p bajarilgan tur</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="ic"><img src="ic_chart.png" onerror="this.replaceWith(document.createTextNode('📈'))"></span>Vizual tahlil — kaloriya</h2>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <!-- ===== BO'LIM 3: TARIX ===== -->
+  <section class="tab-page" id="page-hist">
+    <div class="card">
+      <h2><span class="ic"><img src="ic_list.png" onerror="this.replaceWith(document.createTextNode('📋'))"></span>Mashqlar tarixi</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Sana</th><th>Tur</th><th>Daq</th><th>Km</th><th>Takror</th><th>Kcal</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BO'LIM 4: SOZLAMALAR ===== -->
+  <section class="tab-page" id="page-set">
+    <div class="card">
+      <h2><span class="ic"><img src="ic_settings.png" onerror="this.replaceWith(document.createTextNode('⚙️'))"></span>Sozlamalar</h2>
+      <div class="field">
+        <label>Tana vazni (kg)</label>
+        <input type="number" id="weight2" placeholder="Masalan: 70" min="1" max="300">
+      </div>
+      <button class="btn btn-danger" onclick="clearAll()">Barcha ma'lumotlarni tozalash</button>
+    </div>
+  </section>
+</div>
+
+<!-- Pastki navigatsiya -->
+<nav class="navbar">
+  <button class="nav-btn active" data-page="page-add" data-title="Mashq qo'shish" onclick="go(this)"><span class="ni">➕</span>Qo'shish</button>
+  <button class="nav-btn" data-page="page-stat" data-title="Statistika" onclick="go(this)"><span class="ni">📊</span>Statistika</button>
+  <button class="nav-btn" data-page="page-hist" data-title="Tarix" onclick="go(this)"><span class="ni">📋</span>Tarix</button>
+  <button class="nav-btn" data-page="page-set" data-title="Sozlamalar" onclick="go(this)"><span class="ni">⚙️</span>Sozlamalar</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const COEF = {"Yurish":3.5,"Yugurish":9.8,"Velosiped":7.5,"Badantarbiya":5.0,"Kuch":6.0,"Cho'zilish":2.5,"Boshqa":4.0};
+  const KEY = "mhealth_data_v1";
+  let exercises = [];
+
+  // Bo'limlar orasida o'tish
+  function go(btn){
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tab-page").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.page).classList.add("active");
+    document.getElementById("pageTitle").textContent = btn.dataset.title;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      const w = localStorage.getItem(KEY+"_w");
+      exercises = raw ? JSON.parse(raw) : [];
+      if(w){ document.getElementById("weight").value=w; document.getElementById("weight2").value=w; }
+    }catch(e){ exercises = []; }
+  }
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(exercises));
+    localStorage.setItem(KEY+"_w", document.getElementById("weight").value||"");
+  }
+  // Ikkala vazn maydonini sinxronlash
+  function syncWeight(val){
+    document.getElementById("weight").value=val;
+    document.getElementById("weight2").value=val;
+    localStorage.setItem(KEY+"_w", val||"");
+  }
+  document.getElementById("weight").addEventListener("input", e=>syncWeight(e.target.value));
+  document.getElementById("weight2").addEventListener("input", e=>syncWeight(e.target.value));
+  document.getElementById("date").valueAsDate = new Date();
+
+  function toast(msg, ok){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (ok ? " ok":"");
+    setTimeout(()=>t.className="toast", 2200);
+  }
+  function calcCalories(type, weight, durationMin){
+    const k = COEF[type] || 4.0;
+    return Math.round(k * weight * (durationMin/60));
+  }
+  function addExercise(){
+    const type = document.getElementById("type").value;
+    const weight = parseFloat(document.getElementById("weight").value);
+    const duration = parseFloat(document.getElementById("duration").value);
+    const distance = parseFloat(document.getElementById("distance").value) || 0;
+    const reps = parseInt(document.getElementById("reps").value) || 0;
+    const date = document.getElementById("date").value;
+    if(!type){ toast("Iltimos, mashq turini tanlang"); return; }
+    if(!weight || weight<=0){ toast("Iltimos, to'g'ri tana vaznini kiriting"); return; }
+    if(!duration || duration<=0){ toast("Mashq davomiyligini kiriting (daqiqa)"); return; }
+    if(!date){ toast("Sanani tanlang"); return; }
+    const calories = calcCalories(type, weight, duration);
+    exercises.push({type, duration, distance, reps, date, calories});
+    save(); render();
+    toast("Mashq qo'shildi (+"+calories+" kcal)", true);
+    document.getElementById("type").value="";
+    document.getElementById("duration").value="";
+    document.getElementById("distance").value="";
+    document.getElementById("reps").value="";
+  }
+  function deleteExercise(i){ exercises.splice(i,1); save(); render(); }
+  function clearAll(){
+    if(!confirm("Barcha mashqlar o'chiriladi. Davom etilsinmi?")) return;
+    exercises = []; save(); render(); toast("Ma'lumotlar tozalandi", true);
+  }
+  function render(){ renderTable(); renderStats(); renderChart(); }
+  function renderTable(){
+    const tb = document.getElementById("tbody");
+    if(exercises.length===0){
+      tb.innerHTML = '<tr><td colspan="7" class="empty">Hozircha mashq qo\'shilmagan</td></tr>';
+      return;
+    }
+    tb.innerHTML = exercises.map((e,i)=>`
+      <tr>
+        <td>${e.date}</td>
+        <td><span class="type-badge">${e.type}</span></td>
+        <td>${e.duration}</td>
+        <td>${e.distance||"-"}</td>
+        <td>${e.reps||"-"}</td>
+        <td>${e.calories}</td>
+        <td><button class="del-btn" onclick="deleteExercise(${i})">×</button></td>
+      </tr>`).join("");
+  }
+  function renderStats(){
+    const count = exercises.length;
+    const time = exercises.reduce((s,e)=>s+e.duration,0);
+    const dist = exercises.reduce((s,e)=>s+(e.distance||0),0);
+    const cal = exercises.reduce((s,e)=>s+e.calories,0);
+    const freq = {};
+    exercises.forEach(e=>freq[e.type]=(freq[e.type]||0)+1);
+    let top="—", max=0;
+    for(const t in freq){ if(freq[t]>max){max=freq[t];top=t;} }
+    document.getElementById("s-count").textContent = count;
+    document.getElementById("s-time").textContent = time;
+    document.getElementById("s-dist").textContent = dist.toFixed(1);
+    document.getElementById("s-cal").textContent = cal;
+    document.getElementById("s-top").textContent = top + (max?` (${max})`:"");
+  }
+  function renderChart(){
+    const chart = document.getElementById("chart");
+    const byType = {};
+    exercises.forEach(e=>byType[e.type]=(byType[e.type]||0)+e.calories);
+    const entries = Object.entries(byType);
+    if(entries.length===0){
+      chart.innerHTML = '<div class="empty" style="margin:auto">Grafik uchun ma\'lumot yo\'q</div>';
+      return;
+    }
+    const maxVal = Math.max(...entries.map(e=>e[1]));
+    chart.innerHTML = entries.map(([t,v])=>{
+      const h = maxVal? Math.max(8,(v/maxVal)*128):8;
+      return `<div class="bar-col"><div class="bar" style="height:${h}px"><span class="num">${v}</span></div><div class="bar-lbl">${t}</div></div>`;
+    }).join("");
+  }
+  load(); render();
+</script>
+</body>
+</html>
